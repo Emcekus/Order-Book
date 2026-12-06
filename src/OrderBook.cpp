@@ -1,5 +1,8 @@
 #include "OrderBook.h"
-#include  <iostream>
+
+#include <format>
+#include <iostream>
+#include <ranges>
 
 bool OrderBook::isEmpty() const {
     return m_pos.empty();
@@ -178,12 +181,17 @@ std::optional<BestOrder> OrderBook::bestBid() const {
     return m_bids.bestOrder();
 }
 
+namespace {
+    void printLevel(const PriceLevel &level) {
+        std::cout << std::format("{:>8} x {}\n", level.price, level.quantity);
+    }
+}
+
 void OrderBook::printBook() const {
-    std::cout << "___________________________________________" << '\n';
-    std::cout << "Asks:\n";
-    m_asks.printOrders();
-    std::cout << "\n";
-    std::cout << "Bids:\n";
-    m_bids.printOrders();
-    std::cout << std::endl;
+    std::cout << "ASKS\n";
+    for (const PriceLevel &level: m_asks.levels() | std::views::reverse)
+        printLevel(level);
+    std::cout << "BIDS\n";
+    for (const PriceLevel &level: m_bids.levels())
+        printLevel(level);
 }

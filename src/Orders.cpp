@@ -1,5 +1,4 @@
 #include "Orders.h"
-#include <iostream>
 
 template<typename Compare>
 bool Orders<Compare>::isEmpty() const {
@@ -56,14 +55,12 @@ OrderIndex Orders<Compare>::addOrder(const ID id, const Price price, const Quant
 }
 
 template<typename Compare>
-void Orders<Compare>::printOrders() const {
-    for (const auto &a: m_orders) {
-        Price price = a.first;
-        std::cout << "Price: " << price << ", Total quantity: " << m_price_quantities.at(price) << '\n';
-        for (const Order &o: a.second) {
-            std::cout << "ID: " << o.id << " Quantity: " << o.quantity << '\n';
-        }
-    }
+std::vector<PriceLevel> Orders<Compare>::levels() const {
+    std::vector<PriceLevel> result;
+    result.reserve(m_price_quantities.size());
+    for (const auto &[price, quantity]: m_price_quantities)
+        result.push_back({.price = price, .quantity = quantity, .orders = &m_orders.at(price)});
+    return result;
 }
 
 template<typename Compare>

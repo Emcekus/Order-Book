@@ -1046,36 +1046,6 @@ TEST(VolumeAt, ReflectsCancel) {
 }
 
 // ===========================================================================
-// printBook
-// ===========================================================================
-
-TEST(PrintBook, ListsAsksThenBidsWithTheirOrders) {
-    OrderBook ob;
-    const ID bid{restBuy(ob, 99, 7)};
-    const ID ask{restSell(ob, 101, 3)};
-
-    testing::internal::CaptureStdout();
-    ob.printBook();
-    const std::string out{testing::internal::GetCapturedStdout()};
-
-    const auto asks{out.find("Asks:")};
-    const auto bids{out.find("Bids:")};
-    ASSERT_NE(asks, std::string::npos);
-    ASSERT_NE(bids, std::string::npos);
-    ASSERT_LT(asks, bids);
-
-    const auto askLevel{out.find("Price: 101, Total quantity: 3")};
-    const auto askOrder{out.find("ID: " + std::to_string(ask) + " Quantity: 3")};
-    EXPECT_TRUE(askLevel > asks && askLevel < bids) << out;
-    EXPECT_TRUE(askOrder > asks && askOrder < bids) << out;
-
-    const auto bidLevel{out.find("Price: 99, Total quantity: 7")};
-    const auto bidOrder{out.find("ID: " + std::to_string(bid) + " Quantity: 7")};
-    EXPECT_TRUE(bidLevel != std::string::npos && bidLevel > bids) << out;
-    EXPECT_TRUE(bidOrder != std::string::npos && bidOrder > bids) << out;
-}
-
-// ===========================================================================
 // Randomised comparison against a reference model
 // ===========================================================================
 

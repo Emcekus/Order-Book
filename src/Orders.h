@@ -4,6 +4,7 @@
 #include <map>
 #include <optional>
 #include <unordered_map>
+#include <vector>
 
 using ID = std::int64_t;
 using Price = std::int64_t;
@@ -18,6 +19,12 @@ struct Order {
 struct BestOrder {
     Price price{};
     Quantity quantity{};
+};
+
+struct PriceLevel {
+    Price price{};
+    Quantity quantity{};
+    const std::list<Order> *orders{};
 };
 
 using OrderIndex = std::list<Order>::iterator;
@@ -42,7 +49,7 @@ public:
 
     std::optional<BestOrder> bestOrder() const;
 
-    void printOrders() const;
+    std::vector<PriceLevel> levels() const;
 
     size_t size() const;
 
