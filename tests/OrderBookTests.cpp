@@ -8,13 +8,6 @@
 #include <vector>
 #include "OrderBook.h"
 
-// ---------------------------------------------------------------------------
-// Comparison and printing for the book's value types, so EXPECT_EQ can compare
-// them directly and print readable values on failure. They live in the global
-// namespace (next to the types) so argument-dependent lookup finds them.
-// If Fill or BestOrder ever get their own operator==, delete these.
-// ---------------------------------------------------------------------------
-
 bool operator==(const Fill &a, const Fill &b) {
     return a.restingID == b.restingID && a.quantity == b.quantity && a.price == b.price;
 }

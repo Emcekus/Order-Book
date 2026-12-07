@@ -32,3 +32,10 @@ target_link_libraries(tests PRIVATE orderbook_lib GTest::gtest_main)
 
 include(GoogleTest)
 gtest_discover_tests(tests)
+
+# --- bench ---
+add_executable(bench_orderbook bench/OrderBookBench.cpp
+        bench/OrderBookBench.cpp
+        bench/Stats.h
+)
+target_link_libraries(bench_orderbook PRIVATE orderbook_lib)
